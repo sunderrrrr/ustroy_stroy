@@ -1,264 +1,626 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F5F2EB">
-  <meta name="description" content="УКЛАД.СТРОЙ. Проектирование и строительство частных домов для постоянной жизни за городом. Выберите проект, изучите конструкцию и сравните комплектации.">
-  <title>УКЛАД.СТРОЙ | Проектирование и строительство частных домов</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/commissioner-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
-</head>
-<body>
-  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
-    <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13A5.9 5.9 0 0 1 12 4.6 5.9 5.9 0 0 1 20.2 13Z"/></symbol>
-    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
-  </svg>
-  <a class="skip" href="#main">К содержанию</a>
-  <header class="mast" id="top">
-    <a class="brand" href="#top" aria-label="Уклад.Строй, на главную"><img src="assets/mark.svg" width="40" height="40" alt="">УКЛАД.СТРОЙ</a>
-    <nav id="navigation" aria-label="Основная навигация">
-      <a href="#projects">Проекты</a>
-      <a href="#build">Строительство</a>
-      <a href="#technology">Технологии</a>
-      <a href="#about">О компании</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <div class="tools">
-      <button class="icon-button" id="saved" aria-label="Избранное" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#heart"/></svg></button>
-      <button class="button outline" data-discuss>Обсудить строительство<svg aria-hidden="true"><use href="#go"/></svg></button>
-      <button id="menu" class="icon-button" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true"><path d="M1 8h22M1 16h22"/></svg></button>
-    </div>
-  </header>
-  <main id="main">
-    <div class="hero-track">
-      <section class="hero" aria-label="Проектирование и строительство частных домов">
-        <div class="scene">
-          <div class="frame">
-            <img class="poster" src="assets/ladoga/assembled.webp" width="1672" height="941" fetchpriority="high" alt="Ладога 120, одноэтажный дом из светлого кирпича с вальмовой кровлей в саду среди берёз">
-            <div class="assembly" aria-hidden="true"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F5F2EB" />
+    <meta
+      name="description"
+      content="УКЛАД.СТРОЙ. Проектирование и строительство частных домов для постоянной жизни за городом. Выберите проект, изучите конструкцию и сравните комплектации."
+    />
+    <title>УКЛАД.СТРОЙ | Проектирование и строительство частных домов</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/commissioner-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/golos-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M2 12h19m-7-7 7 7-7 7" />
+      </symbol>
+      <symbol id="go" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M12 21 3.8 13A5.9 5.9 0 0 1 12 4.6 5.9 5.9 0 0 1 20.2 13Z" />
+      </symbol>
+      <symbol id="stack" viewBox="0 0 24 24">
+        <path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m4 4 16 16M4 20 20 4" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="mast" id="top">
+      <a class="brand" href="#top" aria-label="Уклад.Строй, на главную"
+        ><img
+          src="assets/mark.svg"
+          width="40"
+          height="40"
+          alt=""
+        />УКЛАД.СТРОЙ</a
+      >
+      <nav id="navigation" aria-label="Основная навигация">
+        <a href="#projects">Проекты</a>
+        <a href="#build">Строительство</a>
+        <a href="#technology">Технологии</a>
+        <a href="#about">О компании</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="tools">
+        <button
+          class="icon-button"
+          id="saved"
+          aria-label="Избранное"
+          aria-haspopup="dialog"
+        >
+          <svg aria-hidden="true"><use href="#heart" /></svg>
+        </button>
+        <button class="button outline" data-discuss>
+          Обсудить строительство<svg aria-hidden="true"><use href="#go" /></svg>
+        </button>
+        <button
+          id="menu"
+          class="icon-button"
+          aria-label="Меню"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg aria-hidden="true"><path d="M1 8h22M1 16h22" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="hero-track">
+        <section
+          class="hero"
+          aria-label="Проектирование и строительство частных домов"
+        >
+          <div class="scene">
+            <div class="frame">
+              <img
+                class="poster"
+                src="assets/ladoga/assembled.webp"
+                width="1672"
+                height="941"
+                fetchpriority="high"
+                alt="Ладога 120, одноэтажный дом из светлого кирпича с вальмовой кровлей в саду среди берёз"
+              />
+              <div class="assembly" aria-hidden="true"></div>
+            </div>
+            <a class="caption" href="#ladoga"
+              >Ладога 120 <span>120 м²</span
+              ><svg aria-hidden="true"><use href="#go" /></svg
+            ></a>
           </div>
-          <a class="caption" href="#ladoga">Ладога 120 <span>120 м²</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+          <div class="sheet">
+            <div class="intro">
+              <h1>Свой дом.<br />Свой уклад.</h1>
+              <p>
+                Проектируем и строим частные дома для комфортной жизни
+                за&nbsp;городом
+              </p>
+              <a class="button" href="#projects"
+                >Подобрать дом<svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </div>
+            <div class="explanation" aria-live="polite" hidden>
+              <h2>Конструкция дома</h2>
+              <p>
+                Выберите часть дома, чтобы рассмотреть её и узнать, как она
+                устроена.
+              </p>
+              <button type="button" class="plain" id="all-layers">
+                Все слои
+              </button>
+            </div>
+            <button
+              class="study"
+              aria-expanded="false"
+              aria-controls="layer-picker"
+            >
+              <svg aria-hidden="true"><use href="#stack" /></svg
+              ><span>Изучить конструкцию</span>
+            </button>
+            <p id="load-status" role="status"></p>
+          </div>
+          <div id="layer-picker" role="group" aria-label="Части дома" hidden>
+            <button type="button" data-layer="roof" aria-pressed="false">
+              Кровля
+            </button>
+            <button type="button" data-layer="rafters" aria-pressed="false">
+              Стропила
+            </button>
+            <button type="button" data-layer="masonry" aria-pressed="false">
+              Стены
+            </button>
+            <button type="button" data-layer="foundation" aria-pressed="false">
+              Фундамент
+            </button>
+          </div>
+        </section>
+      </div>
+      <section
+        class="section showcase"
+        id="projects"
+        aria-labelledby="projects-title"
+      >
+        <div class="catalog-head">
+          <h2 id="projects-title">Найдите свой&nbsp;дом</h2>
+          <div class="choices" id="filters" role="group" aria-label="Этажность">
+            <button type="button" aria-pressed="true" data-floors="0">
+              Все проекты
+            </button>
+            <button type="button" aria-pressed="false" data-floors="1">
+              Один этаж
+            </button>
+            <button type="button" aria-pressed="false" data-floors="2">
+              Два этажа
+            </button>
+          </div>
         </div>
-        <div class="sheet">
-          <div class="intro">
-            <h1>Свой дом.<br>Свой уклад.</h1>
-            <p>Проектируем и строим частные дома для комфортной жизни за&nbsp;городом</p>
-            <a class="button" href="#projects">Подобрать дом<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <div class="explanation" aria-live="polite" hidden>
-            <h2>Конструкция дома</h2>
-            <p>Выберите часть дома, чтобы рассмотреть её и узнать, как она устроена.</p>
-            <button type="button" class="plain" id="all-layers">Все слои</button>
-          </div>
-          <button class="study" aria-expanded="false" aria-controls="layer-picker"><svg aria-hidden="true"><use href="#stack"/></svg><span>Изучить конструкцию</span></button>
-          <p id="load-status" role="status"></p>
+        <div class="houses"></div>
+        <p class="fineprint">
+          Предварительная стоимость строительства в комплектации «Тёплый
+          контур». Все расчёты демонстрационные.
+        </p>
+      </section>
+
+      <section
+        class="section packages"
+        id="build"
+        aria-labelledby="build-title"
+      >
+        <div class="package-heading">
+          <h2 id="build-title">Выберите, каким будет ваш дом</h2>
+          <label class="choose-house"
+            >Проект
+            <select
+              id="config-project"
+              aria-label="Проект для расчёта"
+            ></select>
+          </label>
         </div>
-        <div id="layer-picker" role="group" aria-label="Части дома" hidden>
-          <button type="button" data-layer="roof" aria-pressed="false">Кровля</button>
-          <button type="button" data-layer="rafters" aria-pressed="false">Стропила</button>
-          <button type="button" data-layer="masonry" aria-pressed="false">Стены</button>
-          <button type="button" data-layer="foundation" aria-pressed="false">Фундамент</button>
+        <div class="package-list" role="group" aria-label="Комплектация"></div>
+        <div class="workbench">
+          <figure class="room-photo">
+            <img
+              width="1360"
+              height="907"
+              src="assets/projects/ladoga-120/shell.webp"
+              alt="Ладога 120, гостиная до начала отделки"
+            />
+          </figure>
+          <div class="quote">
+            <div aria-live="polite" aria-atomic="true">
+              <h3 id="package-title"></h3>
+              <p id="spec"></p>
+              <p class="amount" id="price"></p>
+              <p class="fineprint" id="estimate"></p>
+            </div>
+            <button class="button" id="discuss-package" data-discuss>
+              Обсудить комплектацию<svg aria-hidden="true">
+                <use href="#go" />
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
-    </div>
-    <section class="section showcase" id="projects" aria-labelledby="projects-title">
-      <div class="catalog-head">
-        <h2 id="projects-title">Найдите свой&nbsp;дом</h2>
-        <div class="choices" id="filters" role="group" aria-label="Этажность">
-          <button type="button" aria-pressed="true" data-floors="0">Все проекты</button>
-          <button type="button" aria-pressed="false" data-floors="1">Один этаж</button>
-          <button type="button" aria-pressed="false" data-floors="2">Два этажа</button>
-        </div>
-      </div>
-      <div class="houses"></div>
-      <p class="fineprint">Предварительная стоимость строительства в комплектации «Тёплый контур». Все расчёты демонстрационные.</p>
-    </section>
 
-    <section class="section packages" id="build" aria-labelledby="build-title">
-      <div class="package-heading">
-        <h2 id="build-title">Выберите, каким будет ваш дом</h2>
-        <label class="choose-house">Проект
-          <select id="config-project" aria-label="Проект для расчёта"></select>
-        </label>
-      </div>
-      <div class="package-list" role="group" aria-label="Комплектация"></div>
-      <div class="workbench">
-        <figure class="room-photo">
-          <img width="1360" height="907" src="assets/projects/ladoga-120/shell.webp" alt="Ладога 120, гостиная до начала отделки">
-        </figure>
-        <div class="quote">
-          <div aria-live="polite" aria-atomic="true">
-            <h3 id="package-title"></h3>
-            <p id="spec"></p>
-            <p class="amount" id="price"></p>
-            <p class="fineprint" id="estimate"></p>
+      <section class="process" id="technology" aria-labelledby="steps-title">
+        <div class="build-stage">
+          <div class="stage-heading">
+            <h2 id="steps-title">От фундамента до&nbsp;новоселья</h2>
+            <span class="step-index" aria-hidden="true"
+              ><span>01</span> / 05</span
+            >
           </div>
-          <button class="button" id="discuss-package" data-discuss>Обсудить комплектацию<svg aria-hidden="true"><use href="#go"/></svg></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="process" id="technology" aria-labelledby="steps-title">
-      <div class="build-stage">
-        <div class="stage-heading">
-          <h2 id="steps-title">От фундамента до&nbsp;новоселья</h2>
-          <span class="step-index" aria-hidden="true"><span>01</span> / 05</span>
-        </div>
-        <figure class="construction">
-          <div id="progress-shot" role="img" aria-label="Ладога 120, строительство на участке">
-            <div class="camera">
-              <img src="assets/ladoga/site.webp" width="1672" height="941" alt="">
-              <img src="assets/ladoga/layers/foundation.webp" width="1672" height="941" alt="">
-              <img src="assets/ladoga/layers/masonry.webp" width="1672" height="941" class="brickwork" alt="">
-              <img src="assets/ladoga/layers/facade.webp" width="1672" height="941" class="facing" alt="">
-              <img src="assets/ladoga/layers/entry.webp" width="1672" height="941" class="porch" alt="">
-              <img src="assets/ladoga/layers/rafters.webp" width="1672" height="941" class="timber" alt="">
-              <img src="assets/ladoga/layers/roof.webp" width="1672" height="941" class="tiles" alt="">
-              <img src="assets/ladoga/layers/drains.webp" width="1672" height="941" class="downpipes" alt="">
-              <img src="assets/ladoga/process/glazing.webp" width="1672" height="941" class="glazing" alt="">
-              <img src="assets/ladoga/process/systems.webp" width="1672" height="941" class="utilities" alt="">
+          <figure class="construction">
+            <div
+              id="progress-shot"
+              role="img"
+              aria-label="Ладога 120, строительство на участке"
+            >
+              <div class="camera">
+                <img
+                  src="assets/ladoga/site.webp"
+                  width="1672"
+                  height="941"
+                  alt=""
+                />
+                <img
+                  src="assets/ladoga/layers/foundation.webp"
+                  width="1672"
+                  height="941"
+                  alt=""
+                />
+                <img
+                  src="assets/ladoga/layers/masonry.webp"
+                  width="1672"
+                  height="941"
+                  class="brickwork"
+                  alt=""
+                />
+                <img
+                  src="assets/ladoga/layers/facade.webp"
+                  width="1672"
+                  height="941"
+                  class="facing"
+                  alt=""
+                />
+                <img
+                  src="assets/ladoga/layers/entry.webp"
+                  width="1672"
+                  height="941"
+                  class="porch"
+                  alt=""
+                />
+                <img
+                  src="assets/ladoga/layers/rafters.webp"
+                  width="1672"
+                  height="941"
+                  class="timber"
+                  alt=""
+                />
+                <img
+                  src="assets/ladoga/layers/roof.webp"
+                  width="1672"
+                  height="941"
+                  class="tiles"
+                  alt=""
+                />
+                <img
+                  src="assets/ladoga/layers/drains.webp"
+                  width="1672"
+                  height="941"
+                  class="downpipes"
+                  alt=""
+                />
+                <img
+                  src="assets/ladoga/process/glazing.webp"
+                  width="1672"
+                  height="941"
+                  class="glazing"
+                  alt=""
+                />
+                <img
+                  src="assets/ladoga/process/systems.webp"
+                  width="1672"
+                  height="941"
+                  class="utilities"
+                  alt=""
+                />
+              </div>
             </div>
+            <figcaption aria-live="polite" aria-atomic="true">
+              <h3>Подготовка и фундамент</h3>
+              <p>
+                Готовим участок, намечаем контур дома и выводы коммуникаций.
+                Устраиваем фундамент.
+              </p>
+            </figcaption>
+          </figure>
+          <div
+            class="sequence"
+            role="group"
+            aria-label="Перейти к этапу строительства"
+          >
+            <button aria-pressed="true">Подготовка и фундамент</button>
+            <button aria-pressed="false">Возведение стен</button>
+            <button aria-pressed="false">Кровля и остекление</button>
+            <button aria-pressed="false">Инженерные системы</button>
+            <button aria-pressed="false">Отделка и сдача</button>
           </div>
-          <figcaption aria-live="polite" aria-atomic="true">
-            <h3>Подготовка и фундамент</h3>
-            <p>Готовим участок, намечаем контур дома и выводы коммуникаций. Устраиваем фундамент.</p>
+        </div>
+      </section>
+
+      <section class="section examples" aria-labelledby="examples-title">
+        <div class="examples-head">
+          <h2 id="examples-title">Варианты реализации</h2>
+          <p>Архитектурные визуализации проектов</p>
+        </div>
+        <div class="examples-photos">
+          <figure class="detail">
+            <img
+              width="762"
+              height="1024"
+              src="assets/projects/lugovoy-145/detail.webp"
+              alt="Деревянная опора и настил веранды Лугового"
+            />
+          </figure>
+          <figure class="panorama">
+            <img
+              width="1086"
+              height="716"
+              src="assets/projects/lugovoy-145/front.webp"
+              alt="Одноэтажный кирпичный дом с крытой верандой и столбами из дерева"
+            />
+          </figure>
+        </div>
+        <div
+          class="variant-list"
+          role="group"
+          aria-label="Рассмотреть проект и детали"
+        >
+          <button aria-pressed="true" data-slug="lugovoy-145">
+            <span>Луговой 145</span>Один этаж, четыре спальни и крытая веранда
+          </button>
+          <button aria-pressed="false" data-slug="semeyny-180">
+            <span>Семейный 180</span>Два этажа, пять спален и отдельное крыльцо
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="section custom grid"
+        id="about"
+        aria-labelledby="custom-title"
+      >
+        <div>
+          <h2 id="custom-title">Уже знаете, каким будет ваш дом?</h2>
+          <p>
+            УКЛАД.СТРОЙ проектирует и строит частные дома для постоянной жизни
+            за городом.
+          </p>
+          <p>
+            Обсудим готовый проект или разработаем планировку с учётом ваших
+            пожеланий и особенностей участка.
+          </p>
+          <button class="button" data-discuss>
+            Обсудить свой проект<svg aria-hidden="true"><use href="#go" /></svg>
+          </button>
+          <button class="plain" data-discuss>Заказать проектирование</button>
+        </div>
+        <figure>
+          <img
+            src="assets/plan.webp"
+            width="1280"
+            height="853"
+            alt="Эскиз одноэтажного дома с общей кухней-гостиной и тремя спальнями"
+          />
+          <figcaption class="fineprint">
+            Пример планировки. Эскиз не предназначен для строительства.
           </figcaption>
         </figure>
-        <div class="sequence" role="group" aria-label="Перейти к этапу строительства">
-          <button aria-pressed="true">Подготовка и фундамент</button>
-          <button aria-pressed="false">Возведение стен</button>
-          <button aria-pressed="false">Кровля и остекление</button>
-          <button aria-pressed="false">Инженерные системы</button>
-          <button aria-pressed="false">Отделка и сдача</button>
+      </section>
+
+      <section class="section grid faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Частые вопросы</h2>
+        <div>
+          <details>
+            <summary>Что входит в строительство под ключ?</summary>
+            <p>
+              В примере на сайте это фундамент, стены, кровля, окна, входная
+              дверь, инженерные системы, подготовка поверхностей и чистовая
+              отделка. Мебель в расчёт не входит.
+            </p>
+          </details>
+          <details>
+            <summary>Можно ли изменить готовую планировку?</summary>
+            <p>
+              Да. Отметьте, какие комнаты хотите изменить. До начала работ нужно
+              проверить, как перенос стен повлияет на конструкцию и
+              коммуникации.
+            </p>
+          </details>
+          <details>
+            <summary>Можно ли купить только проект?</summary>
+            <p>
+              Да, проектную документацию можно заказать отдельно от
+              строительства. На демонстрационном сайте нет оплаты и выдачи
+              рабочих чертежей.
+            </p>
+          </details>
+          <details>
+            <summary>От чего зависит итоговая стоимость?</summary>
+            <p>
+              От площади дома, комплектации, материалов, рельефа и грунтов на
+              участке. Расчёт на сайте учитывает только площадь и выбранную
+              комплектацию.
+            </p>
+          </details>
+          <details>
+            <summary>Можно ли строить по собственному проекту?</summary>
+            <p>
+              Да. Для обсуждения подготовьте чертежи и сведения об участке.
+              Сначала нужно проверить состав проекта и его привязку к месту
+              строительства.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section
+        class="section contacts"
+        id="contacts"
+        aria-labelledby="contacts-title"
+      >
+        <div>
+          <h2 id="contacts-title">Начнём с вашего дома</h2>
+          <p>
+            Расскажите, какой дом вы планируете построить, или выберите готовый
+            проект из каталога.
+          </p>
+          <button class="button" data-discuss>
+            Обсудить строительство<svg aria-hidden="true">
+              <use href="#go" />
+            </svg>
+          </button>
+        </div>
+        <img
+          src="assets/projects/ladoga-120/evening.webp"
+          width="1860"
+          height="846"
+          alt="Вечер у приоткрытой деревянной двери Ладоги, свет в окне гостиной"
+        />
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#top"
+        ><img
+          src="assets/mark.svg"
+          width="40"
+          height="40"
+          alt=""
+        />УКЛАД.СТРОЙ</a
+      >
+      <p>Проектирование и строительство частных домов</p>
+      <p>Демонстрационный сайт вымышленной компании</p>
+      <div class="footer-meta">
+        <a href="#privacy" data-document aria-haspopup="dialog"
+          >Политика конфиденциальности</a
+        >
+        <a href="#consent" data-document aria-haspopup="dialog"
+          >Согласие на обработку персональных данных</a
+        >
+        <p class="footer-credit">
+          Разработка сайта <a href="https://korotaev.space">Korotaev.Space</a>
+        </p>
+      </div>
+    </footer>
+
+    <dialog id="project-view" aria-labelledby="project-title">
+      <div class="project-top">
+        <button class="back">
+          <svg aria-hidden="true"><use href="#arrow" /></svg>Все проекты
+        </button>
+        <button class="icon-button dismiss" aria-label="Закрыть проект">
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="project-layout">
+        <figure class="album">
+          <img
+            class="album-image"
+            src="assets/projects/ladoga-120/garden.webp"
+            alt=""
+          />
+          <div
+            class="gallery-controls"
+            role="group"
+            aria-label="Фотографии проекта"
+          >
+            <button data-photo="front" aria-pressed="true">Фасад</button>
+            <button data-photo="garden" aria-pressed="false">
+              Другой ракурс
+            </button>
+            <button data-photo="room" aria-pressed="false">Интерьер</button>
+          </div>
+        </figure>
+        <div class="project-info">
+          <h2 id="project-title"></h2>
+          <p class="project-spec"></p>
+          <p class="project-description"></p>
+          <p class="project-price"></p>
+          <p class="fineprint">
+            Тёплый контур. Предварительный демонстрационный расчёт.
+          </p>
+          <a href="#build" class="button"
+            >Выбрать комплектацию<svg aria-hidden="true">
+              <use href="#arrow" /></svg
+          ></a>
         </div>
       </div>
-    </section>
-
-    <section class="section examples" aria-labelledby="examples-title">
-      <div class="examples-head">
-        <h2 id="examples-title">Варианты реализации</h2>
-        <p>Архитектурные визуализации проектов</p>
-      </div>
-      <div class="examples-photos">
-        <figure class="detail">
-          <img width="762" height="1024" src="assets/projects/lugovoy-145/detail.webp" alt="Деревянная опора и настил веранды Лугового">
-        </figure>
-        <figure class="panorama">
-          <img width="1086" height="716" src="assets/projects/lugovoy-145/front.webp" alt="Одноэтажный кирпичный дом с крытой верандой и столбами из дерева">
-        </figure>
-      </div>
-      <div class="variant-list" role="group" aria-label="Рассмотреть проект и детали">
-        <button aria-pressed="true" data-slug="lugovoy-145">
-          <span>Луговой 145</span>Один этаж, четыре спальни и крытая веранда
-        </button>
-        <button aria-pressed="false" data-slug="semeyny-180">
-          <span>Семейный 180</span>Два этажа, пять спален и отдельное крыльцо
-        </button>
-      </div>
-    </section>
-
-    <section class="section custom grid" id="about" aria-labelledby="custom-title">
-      <div>
-        <h2 id="custom-title">Уже знаете, каким будет ваш дом?</h2>
-        <p>УКЛАД.СТРОЙ проектирует и строит частные дома для постоянной жизни за городом.</p>
-        <p>Обсудим готовый проект или разработаем планировку с учётом ваших пожеланий и особенностей участка.</p>
-        <button class="button" data-discuss>Обсудить свой проект<svg aria-hidden="true"><use href="#go"/></svg></button>
-        <button class="plain" data-discuss>Заказать проектирование</button>
-      </div>
-      <figure>
-        <img src="assets/plan.webp" width="1280" height="853" alt="Эскиз одноэтажного дома с общей кухней-гостиной и тремя спальнями">
-        <figcaption class="fineprint">Пример планировки. Эскиз не предназначен для строительства.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section grid faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Частые вопросы</h2>
-      <div>
-        <details>
-          <summary>Что входит в строительство под ключ?</summary>
-          <p>В примере на сайте это фундамент, стены, кровля, окна, входная дверь, инженерные системы, подготовка поверхностей и чистовая отделка. Мебель в расчёт не входит.</p>
-        </details>
-        <details>
-          <summary>Можно ли изменить готовую планировку?</summary>
-          <p>Да. Отметьте, какие комнаты хотите изменить. До начала работ нужно проверить, как перенос стен повлияет на конструкцию и коммуникации.</p>
-        </details>
-        <details>
-          <summary>Можно ли купить только проект?</summary>
-          <p>Да, проектную документацию можно заказать отдельно от строительства. На демонстрационном сайте нет оплаты и выдачи рабочих чертежей.</p>
-        </details>
-        <details>
-          <summary>От чего зависит итоговая стоимость?</summary>
-          <p>От площади дома, комплектации, материалов, рельефа и грунтов на участке. Расчёт на сайте учитывает только площадь и выбранную комплектацию.</p>
-        </details>
-        <details>
-          <summary>Можно ли строить по собственному проекту?</summary>
-          <p>Да. Для обсуждения подготовьте чертежи и сведения об участке. Сначала нужно проверить состав проекта и его привязку к месту строительства.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
-      <div>
-        <h2 id="contacts-title">Начнём с вашего дома</h2>
-        <p>Расскажите, какой дом вы планируете построить, или выберите готовый проект из каталога.</p>
-        <button class="button" data-discuss>Обсудить строительство<svg aria-hidden="true"><use href="#go"/></svg></button>
-      </div>
-      <img src="assets/projects/ladoga-120/evening.webp" width="1860" height="846" alt="Вечер у приоткрытой деревянной двери Ладоги, свет в окне гостиной">
-    </section>
-  </main>
-
-  <footer>
-    <a class="brand" href="#top"><img src="assets/mark.svg" width="40" height="40" alt="">УКЛАД.СТРОЙ</a>
-    <p>Проектирование и строительство частных домов</p>
-    <p>Демонстрационный сайт вымышленной компании</p>
-  </footer>
-
-  <dialog id="project-view" aria-labelledby="project-title">
-    <div class="project-top">
-      <button class="back"><svg aria-hidden="true"><use href="#arrow"/></svg>Все проекты</button>
-      <button class="icon-button dismiss" aria-label="Закрыть проект"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    </div>
-    <div class="project-layout">
-      <figure class="album">
-        <img class="album-image" src="assets/projects/ladoga-120/garden.webp" alt="">
-        <div class="gallery-controls" role="group" aria-label="Фотографии проекта">
-          <button data-photo="front" aria-pressed="true">Фасад</button>
-          <button data-photo="garden" aria-pressed="false">Другой ракурс</button>
-          <button data-photo="room" aria-pressed="false">Интерьер</button>
+    </dialog>
+    <dialog id="favorites" aria-labelledby="favorites-title">
+      <button class="icon-button dismiss" aria-label="Закрыть">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <h2 id="favorites-title">Избранное</h2>
+      <div class="saved-list"></div>
+      <p class="fineprint" hidden>
+        Хранилище недоступно. Выбор сохранится до перезагрузки страницы.
+      </p>
+      <a class="plain" href="#projects"
+        >К проектам<svg aria-hidden="true"><use href="#arrow" /></svg
+      ></a>
+    </dialog>
+    <dialog id="brief" aria-labelledby="brief-title">
+      <button class="icon-button dismiss" aria-label="Закрыть">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <h2 id="brief-title">Обсудить строительство</h2>
+      <form id="brief-form" method="dialog">
+        <label class="brief-field"
+          >Имя
+          <input
+            id="brief-name"
+            type="text"
+            autocomplete="given-name"
+            required
+            autofocus
+          />
+        </label>
+        <div class="brief-contacts">
+          <label class="brief-field"
+            >Телефон
+            <input id="brief-phone" type="tel" autocomplete="tel" />
+          </label>
+          <label class="brief-field"
+            >Почта
+            <input id="brief-email" type="email" autocomplete="email" />
+          </label>
         </div>
-      </figure>
-      <div class="project-info">
-        <h2 id="project-title"></h2>
-        <p class="project-spec"></p>
-        <p class="project-description"></p>
-        <p class="project-price"></p>
-        <p class="fineprint">Тёплый контур. Предварительный демонстрационный расчёт.</p>
-        <a href="#build" class="button">Выбрать комплектацию<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </div>
-  </dialog>
-  <dialog id="favorites" aria-labelledby="favorites-title">
-    <button class="icon-button dismiss" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <h2 id="favorites-title">Избранное</h2>
-    <div class="saved-list"></div>
-    <p class="fineprint" hidden>Хранилище недоступно. Выбор сохранится до перезагрузки страницы.</p>
-    <a class="plain" href="#projects">К проектам<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </dialog>
-  <dialog id="brief" aria-labelledby="brief-title">
-    <button class="icon-button dismiss" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <h2 id="brief-title">Обсудить строительство</h2>
-    <p>Подготовьте текст для обсуждения. Это демонстрация, данные никуда не отправляются.</p>
-    <label for="message">Ваши пожелания</label>
-    <textarea id="message" rows="5" placeholder="Например, дом с тремя спальнями и выходом в сад"></textarea>
-    <button class="button" id="copy">Скопировать текст</button>
-    <p role="status" id="copy-result"></p>
-  </dialog>
-</body>
+        <p class="fineprint">Укажите телефон или почту.</p>
+        <label class="brief-check"
+          ><input id="brief-interest" type="checkbox" /> Хочу обсудить
+          дом/проект</label
+        >
+        <label class="brief-field"
+          >Дом или проект
+          <select id="brief-project">
+            <option value="">Пока не выбрал</option>
+            <option value="custom">Индивидуальный проект</option>
+          </select>
+        </label>
+        <label class="brief-field"
+          >Комментарий
+          <textarea
+            id="message"
+            rows="3"
+            placeholder="Например, нужен дом с тремя спальнями и выходом в сад"
+          ></textarea>
+        </label>
+        <button class="button" type="submit">Отправить заявку</button>
+        <p role="status" id="copy-result"></p>
+        <textarea
+          id="brief-copy"
+          rows="4"
+          aria-label="Текст заявки для копирования"
+          readonly
+          hidden
+        ></textarea>
+      </form>
+    </dialog>
+    <dialog id="privacy" aria-labelledby="privacy-title">
+      <button class="icon-button dismiss" aria-label="Закрыть">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <h2 id="privacy-title">Политика конфиденциальности</h2>
+      <p>Текст политики будет добавлен здесь.</p>
+    </dialog>
+    <dialog id="consent" aria-labelledby="consent-title">
+      <button class="icon-button dismiss" aria-label="Закрыть">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <h2 id="consent-title">Согласие на обработку персональных данных</h2>
+      <p>Текст согласия будет добавлен здесь.</p>
+    </dialog>
+  </body>
 </html>

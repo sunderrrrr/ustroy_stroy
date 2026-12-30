@@ -521,35 +521,88 @@ measureStage();
 for (const dialog of document.querySelectorAll('dialog:not(#project-view)')) {
   dialog.querySelector('.dismiss').addEventListener('click', () => dialog.close());
 }
+for (const link of document.querySelectorAll('[data-document]')) {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    $(link.hash).showModal();
+  });
+}
+
+const brief = $('#brief');
+const briefForm = $('#brief-form');
+const briefName = $('#brief-name');
+const briefPhone = $('#brief-phone');
+const briefEmail = $('#brief-email');
+const briefInterest = $('#brief-interest');
+const briefProject = $('#brief-project');
 const message = $('#message');
 const feedback = $('#copy-result');
+const manualCopy = $('#brief-copy');
 const drafts = new Map();
+let briefEstimate = null;
+for (const house of houses) briefProject.add(new Option(title(house), house.id));
+
+function clearBriefFeedback() {
+  briefPhone.setCustomValidity('');
+  briefName.setCustomValidity('');
+  feedback.textContent = '';
+  manualCopy.hidden = true;
+  manualCopy.value = '';
+}
+
 for (const button of document.querySelectorAll('[data-discuss]')) {
   button.addEventListener('click', () => {
     const pack = packages[packIndex];
     const topic = button.textContent.trim();
-    const initial = button.id === 'discuss-package'
-      ? title(configHouse) + ', «' + pack.title + '». Предварительный расчёт ' + cost(configHouse, pack) + '. '
-      : '';
+    briefEstimate = button.id === 'discuss-package' ? {
+      house: configHouse.id,
+      text: 'Комплектация «' + pack.title + '». Предварительный расчёт ' + cost(configHouse, pack) + '.'
+    } : null;
+    briefProject.value = briefEstimate?.house ?? (button.classList.contains('plain') ? 'custom' : '');
+    const draftKey = [topic, briefProject.value, briefEstimate?.text].join('|');
     $('#brief-title').textContent = topic;
-    message.value = drafts.get(topic + initial) ?? initial;
-    feedback.textContent = '';
-    $('#brief').showModal();
-    $('#brief').addEventListener('close', () => drafts.set(topic + initial, message.value), { once: true });
+    message.value = drafts.get(draftKey) ?? '';
+    clearBriefFeedback();
+    brief.showModal();
+    brief.addEventListener('close', () => drafts.set(draftKey, message.value), { once: true });
   });
 }
-message.addEventListener('input', () => { feedback.textContent = ''; });
-$('#copy').addEventListener('click', async () => {
-  if (!message.value.trim()) {
-    feedback.textContent = 'Сначала добавьте пожелания.';
-    message.focus();
+
+briefForm.addEventListener('input', clearBriefFeedback);
+briefForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = briefName.value.trim();
+  const phone = briefPhone.value.trim();
+  const email = briefEmail.value.trim();
+  if (!name) {
+    briefName.setCustomValidity('Укажите имя.');
+    briefName.reportValidity();
     return;
   }
+  if (!phone && !email) {
+    briefPhone.setCustomValidity('Укажите телефон или почту.');
+    briefPhone.reportValidity();
+    return;
+  }
+
+  const text = [
+    $('#brief-title').textContent,
+    'Имя: ' + name,
+    phone && 'Телефон: ' + phone,
+    email && 'Почта: ' + email,
+    briefInterest.checked && 'Хочу обсудить дом/проект.',
+    briefProject.value && 'Дом или проект: ' + briefProject.selectedOptions[0].textContent,
+    briefEstimate?.house === briefProject.value && briefEstimate.text,
+    message.value.trim() && 'Комментарий: ' + message.value.trim()
+  ].filter(Boolean).join('\n');
+
   try {
-    await navigator.clipboard.writeText(message.value.trim());
-    feedback.textContent = 'Текст скопирован.';
+    await navigator.clipboard.writeText(text);
+    feedback.textContent = 'Заявка скопирована.';
   } catch {
-    message.select();
+    manualCopy.value = text;
+    manualCopy.hidden = false;
+    manualCopy.select();
     feedback.textContent = 'Текст выделен. Скопируйте его через меню устройства.';
   }
 });
