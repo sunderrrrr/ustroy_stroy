@@ -1,0 +1,836 @@
+@font-face {
+  font-family: Commissioner;
+  font-weight: 400 650;
+  src: url("../assets/fonts/commissioner-latin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Commissioner;
+  font-weight: 400 650;
+  src: url("../assets/fonts/commissioner-cyrillic.woff2") format("woff2");
+  unicode-range: U+0400-045F,U+0490-0491,U+2116;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-weight: 400 700;
+  src: url("../assets/fonts/golos-latin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-weight: 400 700;
+  src: url("../assets/fonts/golos-cyrillic.woff2") format("woff2");
+  unicode-range: U+0400-045F,U+0490-0491,U+2116;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-weight: 400 700;
+  src: url("../assets/fonts/golos-ruble.woff2") format("woff2");
+  unicode-range: U+20BD;
+  font-display: swap;
+}
+
+:root {
+  --milk: #f5f2eb;
+  --sand: #e9e1d2;
+  --wood: #a18b70;
+  --olive: #56604a;
+  --ink: #282b25;
+  --line: #cec9bc;
+  --edge: clamp(24px, 4.17vw, 110px);
+  --header: clamp(76px, 6vw, 106px);
+  --gap: clamp(18px, 2vw, 36px);
+  --heading: Commissioner, "Golos Text", sans-serif;
+  color: var(--ink);
+  background: var(--milk);
+  font: 400 100%/1.48 "Golos Text", sans-serif;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 12px);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure, ul { margin: 0 }
+h1, h2, h3 { font-family: var(--heading); font-weight: 500; line-height: 1.08 }
+h2 { font-size: clamp(36px, 4vw, 80px); text-wrap: balance }
+a, button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent }
+button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer }
+img { display: block; max-width: 100%; height: auto }
+svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round }
+.icons { position: absolute; width: 0; height: 0 }
+[hidden] { display: none !important }
+::selection { color: var(--milk); background: var(--olive) }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; box-shadow: 0 0 0 4px var(--milk) }
+.skip { position: fixed; top: -100px; z-index: 20; background: var(--milk); padding: 14px }
+.skip:focus { top: 6px; left: 6px }
+.button, .icon-button, .plain, .study {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 500;
+}
+.button {
+  gap: clamp(20px, 2.4vw, 44px);
+  background: var(--olive);
+  color: var(--milk);
+  padding: 0 1.4em;
+  min-height: clamp(52px, 4.1vw, 70px);
+  font-size: clamp(16px, 1.23vw, 21px);
+  border: 1px solid var(--olive);
+  border-radius: 2px;
+  transition: background .2s, color .2s;
+}
+.button:hover { background: var(--ink) }
+.plain { text-decoration: underline; text-underline-offset: 5px }
+.icon-button { width: 44px }
+.icon-button svg { width: 24px; height: 24px }
+.icon-button:hover, .plain:hover { color: var(--olive) }
+.mast {
+  background: var(--milk);
+  height: var(--header);
+  padding: 0 var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .48em;
+  font: 625 clamp(21px, 1.64vw, 32px)/1 var(--heading);
+}
+.brand img { width: 1.64em }
+.mast nav, .tools { display: flex; align-items: center }
+.mast nav { gap: clamp(18px, 2.05vw, 44px); font-size: clamp(14px, 1.07vw, 19px) }
+.mast nav a { padding-block: 12px }
+.mast nav a:hover { color: var(--olive); text-decoration: underline; text-underline-offset: 6px }
+.tools { gap: clamp(12px, 1.3vw, 28px) }
+.outline { min-height: clamp(44px, 3.35vw, 58px); font-size: clamp(14px, 1.04vw, 18px); padding: 0 1.25em; background: transparent; color: var(--olive); gap: 1em }
+.outline:hover { background: var(--olive); color: var(--milk) }
+.outline svg { width: 1.22em }
+#menu { display: none }
+#saved { position: relative }
+#saved.has-saved svg, [aria-pressed=true].favorite svg { fill: var(--olive); stroke: var(--olive) }
+
+/* Нативная прокрутка задаёт путь раскрытия. */
+.hero-track.scrollable::after { content: ""; display: block; height: 98svh }
+.scrollable .hero { position: sticky; top: var(--pin) }
+.hero-track { overflow-anchor: none }
+.exploring .intro { visibility: hidden }
+.sheet { position: relative }
+.explanation { position: absolute; inset: 2.55vw 2.15vw auto }
+.exploring .explanation p { min-height: 0 }
+@media (max-width: 960px) {
+  .hero-track.scrollable::after { height: 66svh }
+  .sheet .explanation { inset: auto var(--edge) 5vw }
+}
+@media (max-width: 640px) {
+  .sheet .explanation { bottom: 8vw }
+}
+/* Весь разбор привязан к одному фотокадру 1672 × 941. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  height: clamp(45vw, 100svh - var(--header), 60.7vw);
+  display: flex;
+  align-items: center;
+}
+.scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--sand) }
+.frame {
+  position: absolute;
+  width: 108%;
+  aspect-ratio: 1672 / 941;
+  left: 0;
+  top: clamp(-6.1vw, 50% - 30.39vw, 0px);
+}
+.frame img, .assembly { position: absolute; inset: 0; width: 100%; height: 100% }
+.assembly { visibility: hidden }
+.ready .assembly { visibility: visible }
+.sheet {
+  background: var(--milk);
+  margin-left: var(--edge);
+  width: 29.25%;
+  padding: 2.55vw 2.15vw 1.9vw;
+  border-radius: 2px;
+}
+h1, .explanation h2 { font-size: 4.18vw; line-height: 1.025; font-weight: 500 }
+.sheet p { font-size: clamp(16px, 1.34vw, 27px); line-height: 1.44; margin: 1.35em 0 1.65em; color: #464b40; max-width: 31ch }
+.sheet .study {
+  margin-top: .9em;
+  color: var(--olive);
+  font-size: clamp(15px, 1.14vw, 22px);
+}
+.study svg { width: 1.42em; height: 1.42em }
+.study:hover span { text-decoration: underline; text-underline-offset: 5px }
+#load-status { margin: 0; font-size: 15px }
+.caption {
+  position: absolute;
+  bottom: 0;
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  background: var(--milk);
+  padding: 1em 1.25em;
+  font: 500 clamp(17px, 1.28vw, 24px)/1.2 var(--heading);
+}
+.caption span { font: 400 .86em "Golos Text", sans-serif; color: var(--olive); border-left: 1px solid var(--line); padding-left: 1.1em }
+.caption svg { width: 1em; margin-left: .3em }
+.caption:hover { background: var(--sand) }
+.scrollable .assembly :is([data-part=roof],[data-part=rafters],[data-part=masonry]) { will-change: transform }
+.assembly img { opacity: var(--visible, 1) }
+.exploring .assembly img.muted { opacity: .28 }
+.explanation h2 { font-size: 3.35vw; overflow-wrap: anywhere }
+.explanation p { margin-bottom: .8em }
+.explanation .plain { font-weight: 400 }
+.explanation .plain:disabled { visibility: hidden }
+@media (min-width: 961px) { .exploring .study { position: relative; z-index: 1 } }
+.exploring .assembly:has(.muted) [data-part=site] { filter: brightness(.65) }
+.assembly [data-part=site] { transition: filter .35s }
+#layer-picker {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+}
+#layer-picker button {
+  position: relative;
+  min-height: 48px;
+  min-width: 46px;
+  background: var(--milk);
+  color: var(--ink);
+  padding: .8em 1em;
+  font-size: clamp(14px, 1.05vw, 18px);
+  transition: background .2s, color .2s;
+}
+#layer-picker [aria-pressed=true], #layer-picker button:hover { color: var(--milk); background: var(--olive) }
+@media (min-width: 961px) {
+  #layer-picker { inset: 12% 0 16% auto; transform: none; align-content: space-between; pointer-events: none }
+  #layer-picker button { pointer-events: auto }
+
+}
+@media (max-width: 1120px) {
+  .mast nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--milk);
+    padding: 10px var(--edge) 28px;
+    font-size: 18px;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .mast.open nav { display: grid; max-height: calc(100svh - var(--header)); overflow-y: auto }
+  #menu { display: inline-flex }
+  .tools { gap: 10px }
+  .mast.open #menu svg { transform: rotate(90deg) }
+}
+@media (max-width: 960px) {
+  :root { --header: 70px; --edge: 5vw }
+  .hero { display: grid; height: auto; grid-template-areas: "copy" "view" }
+  .scene { grid-area: view; position: relative; height: 82vw; z-index: auto }
+  .frame { width: 157%; left: -44%; top: -5vw }
+  .sheet {
+    grid-area: copy;
+    margin: 0;
+    padding: 4.5vw var(--edge) 5vw;
+    width: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 355px;
+  }
+  h1, .explanation h2 { font-size: clamp(44px, 7.8vw, 68px) }
+  .sheet p { margin: 18px 0 24px; max-width: 38ch; min-height: auto; font-size: 18px }
+  .sheet .study { position: absolute; bottom: calc(5vw + 4px); margin: 0; left: calc(var(--edge) + 243px) }
+  .explanation .plain { min-height: 52px }
+  #layer-picker { grid-area: view; position: relative; top: auto; align-self: end; transform: none; display: flex; background: var(--milk); padding: 2px var(--edge); gap: 0 }
+  #layer-picker button { padding: .7em .4em; flex: auto }
+  .caption { right: var(--edge); font-size: 16px; padding: 14px 18px }
+}
+@media (max-width: 640px) {
+  :root { --header: 66px; --edge: 5.2vw }
+  .tools { gap: 1px; margin-right: -8px }
+  .brand { font-size: 19px }
+  .brand img { width: 32px }
+  .tools .outline { display: none }
+  .sheet { padding-block: 7vw 8vw; min-height: clamp(310px, 85vw, 375px) }
+  h1, .explanation h2 { font-size: clamp(40px, 12.6vw, 62px); line-height: 1.03 }
+  .sheet p { font-size: 16px; max-width: 33ch; margin-block: 19px 25px; text-wrap: pretty }
+  .sheet .button { padding-inline: 14px; min-height: 48px; gap: 12px; font-size: 15px }
+  .sheet .study { left: calc(var(--edge) + max(188px, 49%)); bottom: calc(8vw + 2px); font-size: 14px; gap: 8px; text-align: left; line-height: 1.24 }
+  .sheet .study span { width: 100px }
+  .sheet .explanation h2 { font-size: clamp(26px, 8.1vw, 44px) }
+  .explanation .plain { min-height: 48px }
+  #layer-picker { padding: 4px }
+  #layer-picker button { font-size: clamp(13px, 3.4vw, 16px) }
+  .scene { height: 93vw }
+  .frame { width: 166%; left: -50%; top: 0 }
+
+  .explanation .plain { margin-bottom: 0 }
+
+}
+@media (max-width: 365px) {
+  .sheet .study { left: calc(var(--edge) + 51%) }
+  .sheet .button { font-size: 14px; padding-inline: 12px; gap: 7px }
+  .sheet .button svg { width: 17px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  .assembly img, .assembly [data-part=site], .button, #layer-picker button { transition: none }
+}
+
+/* Основные разделы */
+.section { padding-inline: var(--edge) }
+.grid, .showcase, .examples {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+h3 { font-size: clamp(24px, 2.1vw, 42px) }
+.fineprint { color: #585e53; font-size: clamp(14px, 1vw, 17px); line-height: 1.45 }
+.choices, .gallery-controls { display: flex; gap: clamp(18px, 2.1vw, 40px) }
+.choices button, .gallery-controls button {
+  min-height: 44px;
+  font-size: clamp(15px, 1.12vw, 20px);
+  border-bottom: 2px solid transparent;
+}
+:is(.choices, .gallery-controls) :is(button[aria-pressed=true], button:hover) { border-color: var(--olive); color: var(--olive) }
+.showcase {
+  padding-block: clamp(54px, 6vw, 144px);
+  row-gap: clamp(16px, 1.65vw, 34px);
+  align-content: center;
+}
+.catalog-head, .showcase .fineprint, .house { grid-column: 8/-1; margin-left: 1.4vw }
+.catalog-head { align-self: end }
+.catalog-head h2 { font-size: clamp(42px, 5vw, 104px); max-width: 9em; line-height: 1.02 }
+.choices { margin-top: 1.5vw }
+.houses { display: contents }
+.house { position: relative; border-top: 1px solid var(--line); padding-top: 1.5vw }
+.house-link { display: grid; grid-template-columns: 39% 1fr; gap: 1.6vw; align-items: center }
+.exterior, .room-photo, .detail, .panorama, .album { overflow: hidden; position: relative; background: var(--sand) }
+.exterior { aspect-ratio: 1.5 }
+.exterior img, .room-photo img, .examples img, .album img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.exterior img { transition: scale .62s cubic-bezier(.22,.6,.25,1) }
+.favorite { position: absolute; top: 1.5vw; right: -9px; color: var(--olive) }
+.favorite svg { width: 21px }
+.house-title h3 { font-size: clamp(21px, 1.8vw, 36px) }
+.house-title p { font-size: clamp(14px, 1.08vw, 21px); color: #555b50; margin-top: .5em }
+.house-title span { display: block; font-size: clamp(17px, 1.35vw, 28px); margin-top: .68em }
+.house-title svg { display: none; transition: translate .3s }
+.house-link:is(:hover, :focus-visible) .exterior img { scale: 1.045 }
+.house-link:is(:hover, :focus-visible) h3 { color: var(--olive) }
+.house-link:hover svg { translate: 3px -3px }
+.lead {
+  grid-column: 1/8;
+  grid-row: 1/5;
+  margin-left: calc(-1 * var(--edge));
+  border: none;
+  padding: 0;
+  align-self: stretch;
+}
+.lead .house-link { display: flex; flex-direction: column; align-items: stretch; height: 100%; gap: clamp(15px, 1.5vw, 32px) }
+.lead .exterior { flex: 1 0 auto; aspect-ratio: 1.56; width: 100%; min-height: 0 }
+.lead .favorite { top: 16px; right: 16px; background: var(--milk); border-radius: 2px }
+.lead .house-title {
+  margin-left: var(--edge);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  column-gap: 1.5vw;
+  align-items: center;
+}
+.lead h3 { font-size: clamp(29px, 2.7vw, 54px) }
+.lead p { grid-column: 1/-1; grid-row: 2; font-size: clamp(15px, 1.18vw, 22px) }
+.lead span { margin-top: 0; font-size: clamp(21px, 1.9vw, 36px) }
+.lead svg { display: block }
+.lead .house-title svg { width: 2.1vw; height: 2.1vw }
+.showcase .fineprint { align-self: start; max-width: 56ch }
+.single { grid-template-rows: 1fr 1fr }
+.single .lead { grid-row: 1/3 }
+
+/* Интерьер и расчёт */
+.packages { padding-top: clamp(32px, 3.8vw, 96px); position: relative; isolation: isolate }
+.packages::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 19%;
+  background: var(--olive);
+  z-index: -1;
+}
+.package-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--gap) }
+.package-heading h2 { max-width: 15.8em }
+.choose-house { display: grid; color: var(--olive); gap: 5px }
+.choose-house select {
+  font: 500 clamp(18px, 1.55vw, 29px)/1.4 var(--heading);
+  color: var(--ink);
+  padding: 4px 1.2em 8px 0;
+  cursor: pointer;
+  background: var(--milk);
+  border: none;
+  border-bottom: 1px solid var(--wood);
+  border-radius: 0;
+}
+.package-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  margin-top: clamp(26px, 3.2vw, 60px);
+  border-top: 1px solid var(--line);
+}
+.package-list::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: calc(100% / 3);
+  height: 5px;
+  transform: translateX(calc(var(--selected) * 100%));
+  background: var(--olive);
+  transition: transform .42s cubic-bezier(.22,.6,.25,1);
+}
+.package-list button {
+  display: flex;
+  align-items: baseline;
+  gap: 1em;
+  padding: 1.15em .4em 1.25em 0;
+  font: 450 clamp(18px, 1.55vw, 32px)/1.24 var(--heading);
+  color: #606459;
+  text-align: left;
+}
+.package-list span { white-space: nowrap; font: 400 .76em "Golos Text", sans-serif }
+.package-list button[aria-pressed=true] { color: var(--ink); font-weight: 580 }
+.package-list button:hover { color: var(--olive) }
+.workbench { display: grid; margin-right: calc(-1 * var(--edge)); align-items: end }
+.room-photo, .quote { grid-area: 1 / 1 }
+.room-photo { align-self: stretch; margin-left: 16%; min-height: clamp(440px, 39vw, 810px) }
+.quote {
+  position: relative;
+  align-self: center;
+  background: var(--milk);
+  margin-left: calc(-1 * var(--edge));
+  width: calc(max(34%, 385px) + var(--edge));
+  padding: clamp(24px, 2.5vw, 60px) clamp(26px, 3vw, 64px) clamp(24px, 2.5vw, 60px) var(--edge);
+}
+#spec { margin: .95em 0 1.3em; min-height: 4.5em; font-size: clamp(16px, 1.16vw, 22px) }
+.amount, .project-price { font: 500 clamp(38px, 4vw, 92px)/1.12 var(--heading); white-space: nowrap; color: var(--olive) }
+.amount, .project-price, .house-title span { font-variant-numeric: tabular-nums }
+.quote .fineprint, .project-info .fineprint { max-width: 38ch; margin-top: .7em }
+.quote .button, .project-info .button { margin-top: clamp(18px, 1.6vw, 36px) }
+
+/* Сцена стройки. Изображения имеют общую систему координат 1672 × 941. */
+.process { background: var(--olive); color: var(--milk) }
+.process.has-story::after { content: ""; display: block; height: 185svh }
+.has-story .build-stage { position: sticky; top: var(--header) }
+.build-stage {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: calc(100svh - var(--header));
+  min-height: 558px;
+}
+.stage-heading, .construction figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: clamp(18px, 2.7vh, 42px) var(--edge);
+}
+.stage-heading h2 { font-size: clamp(35px, 3.6vw, 78px) }
+.step-index { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--sand) }
+.step-index span { font: 400 clamp(27px, 2.6vw, 50px) var(--heading); color: var(--milk) }
+.construction { display: grid; grid-template-rows: 1fr auto; container-type: size }
+#progress-shot {
+  position: relative;
+  width: 100%;
+  max-width: calc(342cqh - 382px);
+  justify-self: center;
+  overflow: hidden;
+  container-type: size;
+}
+.camera {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 139%;
+  aspect-ratio: 1672/941;
+  transform-origin: 60% 62%;
+  transform: translate(-60%, -62%) scale(calc(1 + var(--zoom))) translate(calc(5% * var(--close)), calc(-5% * var(--close)));
+}
+@container (aspect-ratio < 1.68) {
+  .camera { top: 62%; width: max(139%, 178cqh) }
+}
+.camera img { position: absolute; width: 100%; inset: 0 }
+.brickwork { clip-path: inset(calc(80% - var(--walls) * 28%) 0 0) }
+.facing, .downpipes { clip-path: inset(0 calc(70% - var(--finish) * 62%) 0 0) }
+.porch { opacity: var(--finish) }
+.timber { opacity: min(var(--truss), calc(5 - 5 * var(--roof))) }
+.tiles { clip-path: inset(calc(61% - var(--roof) * 19%) 0 0) }
+.glazing { opacity: var(--windows) }
+.utilities { opacity: var(--systems) }
+.construction figcaption { min-height: 7em }
+.construction figcaption p { width: 49%; font-size: clamp(16px, 1.21vw, 24px); text-wrap: pretty }
+.sequence {
+  margin-inline: var(--edge);
+  padding-bottom: clamp(12px, 2vh, 28px);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--wood);
+  position: relative;
+}
+.sequence::before {
+  content: "";
+  position: absolute;
+  height: 3px;
+  inset: -2px 20% auto 0;
+  background: var(--milk);
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+}
+.sequence button {
+  position: relative;
+  color: var(--sand);
+  text-align: left;
+  min-height: 48px;
+  padding: 1em .5em .45em 0;
+  font-size: clamp(14px, 1.12vw, 23px);
+  line-height: 1.25;
+}
+.sequence button::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sand);
+}
+.sequence button[aria-pressed=true] { color: var(--milk); font-weight: 600 }
+.sequence button[aria-pressed=true]::before { transform: scale(1.7); background: var(--milk) }
+.sequence button:hover { text-decoration: underline; text-underline-offset: 4px }
+
+/* Смена масштаба от объекта к детали */
+.examples { padding-block: 0 clamp(58px, 7vw, 140px); position: relative; isolation: isolate; overflow: clip }
+.examples::before { content: ""; background: var(--olive); position: absolute; inset: 0 0 auto; height: 8vw; z-index: -1 }
+.examples-head { grid-column: 1/5; grid-row: 1; align-self: end; padding-block: 12vw 3vw }
+.examples-head h2 { font-size: clamp(38px, 4.35vw, 88px) }
+.examples-head p { margin-top: 1.15em; color: var(--olive); font-size: clamp(15px, 1.15vw, 22px); max-width: 28ch }
+.examples-photos { display: contents }
+.panorama { grid-column: 5/-1; grid-row: 1/3; margin-right: calc(-1 * var(--edge)); aspect-ratio: 1.56; align-self: start }
+.detail { grid-column: 2/5; grid-row: 2/4; margin-right: 1vw; aspect-ratio: .79; align-self: start }
+.variant-list { grid-column: 5/-1; grid-row: 3; align-self: start; display: flex; gap: 2vw; padding-top: 2vw }
+.variant-list button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: #606459;
+  font-size: clamp(15px, 1.15vw, 21px);
+  padding: 1.25em 0 0;
+  border-top: 2px solid var(--line);
+}
+.variant-list span { display: block; font: 500 clamp(23px, 2vw, 38px)/1.15 var(--heading); margin-bottom: .35em }
+.variant-list button:is([aria-pressed=true], :hover) { color: var(--ink); border-color: var(--olive) }
+.variant-list [aria-pressed=true] span { color: var(--olive) }
+
+.custom { align-items: center; padding-block: clamp(35px, 4.5vw, 92px); background: var(--sand); overflow: clip }
+.custom div { grid-column: 8/-1; grid-row: 1 }
+.custom h2 { max-width: 11em }
+.custom p, .contacts p { font-size: clamp(17px, 1.25vw, 26px); max-width: 40ch; margin-top: 1.15em; text-wrap: pretty }
+.custom .button, .contacts .button { margin-top: 1.8em }
+.custom .plain { margin-top: 12px; display: flex }
+.custom figure { grid-column: 1/8; grid-row: 1; margin: -4.5vw 3vw -4.5vw calc(-1 * var(--edge)); position: relative }
+.custom img { width: 100% }
+.custom figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 1em 1.5em;
+  background: var(--sand);
+}
+.faq { padding-block: clamp(64px, 7vw, 148px) }
+.faq h2 { grid-column: 1/5; max-width: 8em }
+.faq > div { grid-column: 5/-1 }
+details { border-top: 1px solid var(--line) }
+details:last-child { border-bottom: 1px solid var(--line) }
+summary { display: flex; gap: 24px; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; padding: 1.15em 0; font: 500 clamp(18px, 1.56vw, 28px)/1.3 var(--heading) }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; color: var(--olive); font-size: 1.28em; font-weight: 400 }
+details[open] summary::after { content: "−" }
+details p { max-width: 60ch; padding: 0 24px 24px 0; color: #45483e; font-size: clamp(16px, 1.2vw, 22px) }
+.contacts {
+  display: grid;
+  align-items: center;
+  min-height: max(510px, 45.5vw);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--milk);
+}
+.contacts div { padding-block: 4vw; width: max(30%, 326px) }
+.contacts h2 { font-size: clamp(46px, 5.2vw, 110px); line-height: 1.02; text-wrap: initial; max-width: 6.4em }
+.contacts p { max-width: 31ch; font-size: clamp(18px, 1.3vw, 28px) }
+.contacts img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1 }
+.contacts .button { background: var(--milk); color: var(--ink) }
+.contacts .button:hover { background: var(--sand) }
+footer { padding: 40px var(--edge); display: flex; align-items: center; gap: 28px; justify-content: space-between; color: #505649; font-size: 14px }
+footer .brand { color: var(--ink); font-size: 19px }
+footer p:last-child { text-align: right }
+dialog {
+  width: min(540px, 92vw);
+  border: none;
+  padding: clamp(26px, 4vw, 54px);
+  background: var(--milk);
+  color: var(--ink);
+  max-height: 90svh;
+}
+dialog::backdrop { background: rgb(26 33 23 / 60%) }
+body:has(dialog[open]) { overflow: hidden }
+dialog h2 { font-size: clamp(27px, 3vw, 38px); margin: 8px 20px 20px 0 }
+.dismiss { position: absolute; top: 8px; right: 8px }
+dialog label, .saved-list a { display: block; font-weight: 500; margin: 24px 0 8px }
+.saved-list a { border-bottom: 1px solid var(--line); padding-bottom: 12px }
+dialog .plain { margin-top: 25px }
+dialog textarea { font: inherit; width: 100%; padding: 12px; border: 1px solid var(--wood); background: #fffcf6; color: var(--ink); resize: vertical; margin-bottom: 16px }
+#copy-result:not(:empty) { margin-top: 12px }
+
+/* Просмотр проекта */
+#project-view { width: 100%; height: 100%; max-height: none; max-width: none; padding: 0; overscroll-behavior: contain }
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  padding-inline: var(--edge);
+}
+.project-top .dismiss { position: static }
+.back { display: flex; align-items: center; gap: 14px; min-height: 44px }
+.back svg { transform: rotate(180deg) }
+.project-layout {
+  display: grid;
+  grid-template-columns: 61% 1fr;
+  min-height: calc(100svh - var(--header));
+  align-items: center;
+  gap: var(--edge);
+  padding: 0 var(--edge) var(--edge) 0;
+}
+.album { width: 100%; aspect-ratio: 1.38 }
+.gallery-controls { position: absolute; bottom: 0; left: var(--edge); background: var(--milk); padding: 8px 26px; z-index: 1; view-transition-name: photo-controls }
+.project-info h2 { margin: 0 0 .4em; font-size: clamp(38px, 4.2vw, 96px) }
+.project-spec { color: var(--olive) }
+.project-spec, .project-description { font-size: clamp(18px, 1.4vw, 26px) }
+.project-description { margin: 1.3em 0 2em; max-width: 32ch }
+::view-transition-group(house-photo) { animation-duration: .53s; animation-timing-function: cubic-bezier(.36,0,.18,1); overflow: clip }
+::view-transition-old(house-photo), ::view-transition-new(house-photo) { height: 100%; object-fit: cover }
+::view-transition-group(root) { animation-duration: .34s }
+
+/* Поля фотографий расходятся при переходе к следующему развороту.
+   В браузерах без view timeline остаётся полнокадровая композиция. */
+@keyframes open-frame { from { clip-path: inset(0 var(--edge)) } to { clip-path: inset(0) } }
+@keyframes approach { from { transform: scale(1.09) } to { transform: scale(1) } }
+@keyframes detail-shift { from { transform: translateY(10%) } to { transform: translateY(-9%) } }
+@keyframes plan-shift { from { transform: translateY(-6%) } to { transform: translateY(6%) } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lead .exterior, .room-photo, #progress-shot, .contacts { animation: open-frame linear both; animation-timeline: view(); animation-range: entry 0% entry 90% }
+    .lead img, .room-photo img, .panorama img, .contacts img { animation: approach linear both; animation-timeline: view(); animation-range: entry 0% cover 70% }
+    .detail { animation: detail-shift linear both; animation-timeline: view() }
+    .custom figure { animation: plan-shift linear both; animation-timeline: view() }
+  }
+}
+
+@media (max-width: 1220px) {
+  .house:not(.lead) .favorite { top: 1vw }
+  .house:not(.lead) h3 { padding-right: 28px }
+  .house:not(.lead) .exterior { aspect-ratio: 1.16 }
+  .package-list button { display: grid; gap: .45em }
+  .package-list span { font-size: 15px }
+  .contacts div { width: 32%; min-width: 310px }
+  .contacts h2 { font-size: 48px }
+  .contacts img { object-position: 20% center }
+  .contacts p { font-size: 16px; max-width: 30ch }
+  .contacts .button { padding-inline: 1em; gap: 1em }
+  .examples-head h2 { font-size: 4.1vw }
+  .custom figure { margin-right: 1vw }
+  .custom figcaption { position: static; padding: 1em 0 0 var(--edge) }
+  .project-layout { grid-template-columns: 56% 1fr }
+  .project-info h2 { font-size: 4.2vw }
+  .project-info .button { font-size: 15px; padding-inline: 1em }
+}
+
+@media (max-width: 960px) {
+  .showcase { row-gap: 24px; grid-template-rows: auto }
+  .catalog-head, .showcase .fineprint, .house, .single .lead { grid-column: 1/-1; margin: 0 }
+  .catalog-head h2 { max-width: none }
+  .lead, .single .lead { grid-row: 2 }
+  .lead .house-title { margin-left: 0 }
+  .lead .house-title svg { width: 24px; height: 24px }
+  .house:not(.lead) { padding-top: 24px; grid-column: span 6 }
+  .house:not(.lead) .exterior { aspect-ratio: 1.45 }
+  .house:not(.lead) .favorite { top: 32px; right: 8px; background: var(--milk) }
+  .house-link { display: block }
+  .house:not(.lead) h3 { margin-top: 14px; padding: 0; font-size: 24px }
+  .house-title p { font-size: 16px }
+  .showcase .fineprint { max-width: 75ch }
+  .packages { padding-top: 24px }
+  .package-heading { align-items: start; flex-direction: column }
+  .package-heading h2 { max-width: 16em }
+  .choose-house { display: flex; align-items: baseline; gap: 1em }
+  .package-list { margin-top: 20px }
+  .package-list button { grid-template-rows: 1fr auto }
+  .room-photo { margin-left: 8% }
+  .quote { width: calc(345px + var(--edge)) }
+  .quote .button { padding-inline: 1em }
+  .process.has-story::after { height: 150svh }
+  .build-stage { min-height: 570px }
+  .stage-heading h2 { max-width: 14em }
+  .construction figcaption p { width: 52%; flex-shrink: 0 }
+  .sequence button { font-size: 13px }
+  .examples-head { grid-column: 1/6; padding-top: 11vw }
+  .examples-head h2 { font-size: 5vw }
+  .panorama { grid-column: 6/-1; aspect-ratio: 1.05 }
+  .detail { grid-column: 1/6; aspect-ratio: 1 }
+  .variant-list { grid-column: 6/-1; gap: 18px }
+  .variant-list span { font-size: 20px }
+  .variant-list button { font-size: 14px; padding-top: 14px }
+  .custom div { grid-column: 7/-1 }
+  .custom figure { grid-column: 1/7 }
+  .custom .button { font-size: 15px; padding-inline: 16px }
+  .faq h2, .faq > div { grid-column: 1/-1; max-width: none }
+  .faq h2 { margin-bottom: 32px }
+  .contacts { min-height: max(370px, 45.5vw) }
+  .contacts img { object-position: 31% center }
+  .contacts h2 { font-size: 42px }
+  .contacts p { max-width: 26ch }
+  .project-layout { display: block; padding: 0 0 54px }
+  .album { aspect-ratio: 1.56 }
+  .project-info { padding: 36px var(--edge) 0 }
+  .project-info h2 { font-size: 42px }
+  .project-description { max-width: none; margin: .75em 0 1.3em }
+  footer { flex-wrap: wrap; justify-content: start; gap: 15px 25px }
+}
+
+@media (max-width: 700px) {
+  h2, .catalog-head h2, .examples-head h2, .stage-heading h2 { font-size: clamp(32px, 8.6vw, 46px); line-height: 1.06 }
+  .showcase { padding-block: 46px; row-gap: 20px }
+  .choices { margin-top: 14px; justify-content: space-between }
+  .choices button, .gallery-controls button { font-size: clamp(13px, 3.6vw, 16px) }
+  .lead .exterior { margin-inline: calc(-1 * var(--edge)); width: auto; aspect-ratio: 1.38 }
+  .lead .favorite { right: 0; top: 12px }
+  .lead h3 { font-size: clamp(22px, 5.9vw, 32px) }
+  .lead span { font-size: clamp(16px, 4.6vw, 24px) }
+  .lead .house-title svg { width: 19px; height: 19px }
+  .house-title p, .lead p { font-size: 14px }
+  .house-title span { margin-top: .35em }
+  .lead span { margin-top: 0 }
+  .house:not(.lead) { grid-column: 1/-1; padding-top: 18px }
+  .house:not(.lead) .exterior { aspect-ratio: 1.12 }
+  .house:not(.lead) .favorite { top: 8px; right: -9px; background: transparent }
+  .house:not(.lead) h3 { font-size: clamp(18px, 4.8vw, 24px); margin: 0; padding-right: 25px }
+  .house-link { display: grid; grid-template-columns: 36% 1fr; gap: 4vw }
+  .house-title p { text-wrap: pretty }
+  .packages { padding-top: 12px; padding-inline: 0 }
+  .packages::after { height: 110px }
+  .package-heading { padding-inline: var(--edge) }
+  .choose-house { width: 100%; justify-content: space-between; font-size: 15px }
+  .choose-house select { font-size: 17px; padding-right: .4em }
+  .package-list { margin: 16px var(--edge) 0; grid-template-columns: 1fr 1.34fr .95fr }
+  .package-list::before { display: none }
+  .package-list button {
+    border-bottom: 4px solid transparent;
+    font-size: clamp(14px, 3.9vw, 19px);
+    line-height: 1.15;
+    padding: 12px 2px 12px 0;
+  }
+  .package-list button:last-child { padding-left: 2.5vw }
+  .package-list [aria-pressed=true] { border-color: var(--olive) }
+  .package-list span { font-size: clamp(12px, 3.2vw, 15px) }
+  .workbench { display: block; margin: 0 }
+  .room-photo { min-height: 0; margin: 0; aspect-ratio: 1.68 }
+  .quote { width: auto; padding: 22px var(--edge) 25px; margin: -20px var(--edge) 0 }
+  .quote h3 { font-size: 23px }
+  #spec { min-height: 0; margin-block: 12px 18px }
+  .quote .button { width: 100%; font-size: 15px; gap: 12px; padding-inline: .5em }
+  .amount { font-size: clamp(32px, 9.6vw, 48px) }
+  .process.has-story::after { height: 130svh }
+  .build-stage { min-height: 570px; max-height: calc(91vw + 370px) }
+  .stage-heading { align-items: start; padding-block: 32px 22px }
+  .stage-heading h2 { font-size: clamp(26px, 7.2vw, 38px); max-width: 10em; text-wrap: initial }
+  .step-index { font-size: 14px; margin-top: 3px }
+  .step-index span { font-size: 22px }
+  .construction figcaption { display: block; padding-block: 22px 10px; min-height: 178px }
+  .construction h3 { font-size: clamp(21px, 5.5vw, 26px) }
+  .construction figcaption p { width: auto; margin-top: 12px; font-size: 16px }
+  .sequence { counter-reset: stage; padding-bottom: 20px }
+  .sequence::before { inset-inline: 10% }
+  .sequence button { font-size: 0; padding: 0; text-align: center; counter-increment: stage }
+  .sequence button::before { left: calc(50% - 3.5px) }
+  .sequence button::after { content: counter(stage, decimal-leading-zero); font-size: 16px }
+  .examples { display: block; padding-bottom: 54px }
+  .examples::before { height: 0 }
+  .examples-head { padding-block: 44px 26px }
+  .examples-head p { margin-top: 12px; max-width: none }
+  .examples-photos { display: grid; grid-template-columns: 31% 1fr; align-items: end; gap: 10px; margin-inline: calc(-1 * var(--edge)) }
+  .panorama { grid-area: 1/2; aspect-ratio: 1.05; margin: 0 }
+  .detail { grid-area: 1/1; margin: 0; aspect-ratio: .59 }
+  .variant-list { margin-top: 20px; gap: 13px }
+  .variant-list span { font-size: clamp(17px, 4.7vw, 23px) }
+  .custom { padding-block: 0 45px; row-gap: 22px }
+  .custom div, .custom figure { grid-column: 1/-1; margin: 0 }
+  .custom div { grid-row: 2 }
+  .custom figure { margin-inline: calc(-1 * var(--edge)) }
+  .custom figcaption { padding-inline: var(--edge) }
+  .custom h2 { max-width: 14em }
+  .custom .button { margin-top: 24px }
+  .faq { padding-block: 50px }
+  .faq h2 { margin-bottom: 24px }
+  summary { font-size: 17px; gap: 18px }
+  .contacts { padding: 0; background: var(--ink) }
+  .contacts img { position: static; grid-row: 1; aspect-ratio: 1.3; object-position: 89% center }
+  .contacts div { width: 100%; min-width: 0; padding: 30px var(--edge) 42px }
+  .contacts h2 { font-size: clamp(38px, 10.2vw, 54px); max-width: 9.5em; text-wrap: balance }
+  .contacts p { max-width: 35ch }
+  .contacts .button { font-size: 15px }
+  footer { flex-direction: column; align-items: flex-start; padding-block: 28px }
+  footer p:last-child { text-align: left }
+  .album { aspect-ratio: 1.12 }
+  .gallery-controls { padding: 2px 0; inset: auto 0 0; justify-content: space-evenly; gap: 4px }
+  .project-info { padding-top: 24px }
+  .project-info h2 { font-size: 34px }
+  .project-spec, .project-description { font-size: 16px }
+}
+@media (max-width: 365px) {
+  .choices { gap: 4px }
+  .package-list button { font-size: 13px }
+  .package-list span { font-size: 11.5px }
+  .house-link { grid-template-columns: 30% 1fr; gap: 3vw }
+  .house:not(.lead) .exterior { aspect-ratio: .8 }
+  .house-title p { font-size: 13px }
+  .quote .button { font-size: 14px }
+  .variant-list span { font-size: 16px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exterior img, .house-title svg, .package-list::before { transition: none }
+  .house-link:is(:hover, :focus-visible) .exterior img { scale: 1 }
+  .house-link:hover svg { translate: none }
+}
+@media print {
+  .hero-track.scrollable::after, .process.has-story::after { display: none }
+  .scrollable .hero, .has-story .build-stage, .mast { position: relative; top: auto }
+}

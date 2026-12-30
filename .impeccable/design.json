@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T16:00:01Z",
+  "title": "Design System: УКЛАД.СТРОЙ",
+  "extensions": {
+    "colorMeta": {
+      "milk": {
+        "role": "neutral",
+        "displayName": "Молочный",
+        "canonical": "#f5f2eb",
+        "tonalRamp": [
+          "oklch(15% 0.0041 87.5)",
+          "oklch(26% 0.0070 87.5)",
+          "oklch(38% 0.0089 87.5)",
+          "oklch(49% 0.0098 87.5)",
+          "oklch(61% 0.0098 87.5)",
+          "oklch(72% 0.0093 87.5)",
+          "oklch(84% 0.0073 87.5)",
+          "oklch(95% 0.0037 87.5)"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Песочный",
+        "canonical": "#e9e1d2",
+        "tonalRamp": [
+          "oklch(15% 0.0092 83.3)",
+          "oklch(26% 0.0155 83.3)",
+          "oklch(38% 0.0197 83.3)",
+          "oklch(49% 0.0219 83.3)",
+          "oklch(61% 0.0219 83.3)",
+          "oklch(72% 0.0208 83.3)",
+          "oklch(84% 0.0162 83.3)",
+          "oklch(95% 0.0083 83.3)"
+        ]
+      },
+      "wood": {
+        "role": "neutral",
+        "displayName": "Древесный",
+        "canonical": "#a18b70",
+        "tonalRamp": [
+          "oklch(15% 0.0196 72.6)",
+          "oklch(26% 0.0331 72.6)",
+          "oklch(38% 0.0420 72.6)",
+          "oklch(49% 0.0466 72.6)",
+          "oklch(61% 0.0466 72.6)",
+          "oklch(72% 0.0443 72.6)",
+          "oklch(84% 0.0345 72.6)",
+          "oklch(95% 0.0177 72.6)"
+        ]
+      },
+      "olive": {
+        "role": "primary",
+        "displayName": "Оливковый",
+        "canonical": "#56604a",
+        "tonalRamp": [
+          "oklch(15% 0.0153 127.6)",
+          "oklch(26% 0.0259 127.6)",
+          "oklch(38% 0.0328 127.6)",
+          "oklch(49% 0.0365 127.6)",
+          "oklch(61% 0.0365 127.6)",
+          "oklch(72% 0.0346 127.6)",
+          "oklch(84% 0.0270 127.6)",
+          "oklch(95% 0.0139 127.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Графит",
+        "canonical": "#282b25",
+        "tonalRamp": [
+          "oklch(15% 0.0048 128.9)",
+          "oklch(26% 0.0082 128.9)",
+          "oklch(38% 0.0104 128.9)",
+          "oklch(49% 0.0115 128.9)",
+          "oklch(61% 0.0115 128.9)",
+          "oklch(72% 0.0110 128.9)",
+          "oklch(84% 0.0085 128.9)",
+          "oklch(95% 0.0044 128.9)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Линия",
+        "canonical": "#cec9bc",
+        "tonalRamp": [
+          "oklch(15% 0.0078 89.4)",
+          "oklch(26% 0.0132 89.4)",
+          "oklch(38% 0.0168 89.4)",
+          "oklch(49% 0.0186 89.4)",
+          "oklch(61% 0.0186 89.4)",
+          "oklch(72% 0.0177 89.4)",
+          "oklch(84% 0.0138 89.4)",
+          "oklch(95% 0.0071 89.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Главный заголовок",
+        "purpose": "Две строки на первом экране."
+      },
+      "headline": {
+        "displayName": "Раздел",
+        "purpose": "Заголовок раздела."
+      },
+      "title": {
+        "displayName": "Название",
+        "purpose": "Названия домов и подразделов."
+      },
+      "body": {
+        "displayName": "Текст",
+        "purpose": "Основной текст и пояснения."
+      },
+      "action": {
+        "displayName": "Действие",
+        "purpose": "Основная кнопка."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus",
+        "value": "0 0 0 4px var(--milk)",
+        "purpose": "Отделяет контур фокуса от фона."
+      },
+      {
+        "name": "package",
+        "value": "inset 0 0 0 4px var(--sand)",
+        "purpose": "Кольцо выбранной комплектации."
+      }
+    ],
+    "motion": [
+      {
+        "name": "controls",
+        "value": "0.2s",
+        "purpose": "Изменение заливки и цвета кнопок."
+      },
+      {
+        "name": "site",
+        "value": "0.35s",
+        "purpose": "Затемнение участка при выборе части дома."
+      },
+      {
+        "name": "scroll",
+        "value": "98svh",
+        "purpose": "Дополнительная высота для разбора дома при обычной прокрутке. До 960 px высота равна 66svh. В режиме сокращённого движения дополнительного пути нет."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu",
+        "value": "1120px"
+      },
+      {
+        "name": "stack",
+        "value": "960px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "narrow",
+        "value": "365px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Подобрать дом",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Переход к проектам.",
+      "html": "<a class=\"ds-button-primary\" href=\"#projects\">Подобрать дом<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M2 12h19m-7-7 7 7-7 7\"></path></svg></a>",
+      "css": ".ds-button-primary{font:400 16px/1.48 \"Golos Text\", sans-serif;border:0;background:none;padding:0;cursor:pointer;box-sizing:border-box;color:var(--ink,#282b25);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:500;gap:clamp(20px, 2.4vw, 44px);background:var(--olive,#56604a);color:var(--milk,#f5f2eb);padding:0 1.4em;min-height:clamp(52px, 4.1vw, 70px);font-size:clamp(16px, 1.23vw, 21px);border:1px solid var(--olive,#56604a);border-radius:2px;transition:background .2s, color .2s;}.ds-button-primary svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;}.ds-button-primary:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-button-primary:hover,.ds-button-primary:active{background:var(--ink,#282b25);}@media (prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
+    },
+    {
+      "name": "Кнопка в шапке",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Открывает диалог обсуждения.",
+      "html": "<button class=\"ds-button-outline\">Обсудить строительство<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></button>",
+      "css": ".ds-button-outline{font:400 16px/1.48 \"Golos Text\", sans-serif;border:0;background:none;padding:0;cursor:pointer;box-sizing:border-box;color:var(--ink,#282b25);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:500;gap:clamp(20px, 2.4vw, 44px);background:var(--olive,#56604a);color:var(--milk,#f5f2eb);padding:0 1.4em;min-height:clamp(52px, 4.1vw, 70px);font-size:clamp(16px, 1.23vw, 21px);border:1px solid var(--olive,#56604a);border-radius:2px;transition:background .2s, color .2s;min-height:clamp(44px, 3.35vw, 58px);font-size:clamp(14px, 1.04vw, 18px);padding:0 1.25em;background:transparent;color:var(--olive,#56604a);gap:1em;}.ds-button-outline svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;}.ds-button-outline:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-button-outline:hover,.ds-button-outline:active{background:var(--olive,#56604a);color:var(--milk,#f5f2eb);}.ds-button-outline svg{width:1.22em;}@media (prefers-reduced-motion:reduce){.ds-button-outline{transition:none}}"
+    },
+    {
+      "name": "Кнопка в контактах",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "Светлая кнопка на графитовом фоне.",
+      "html": "<button class=\"ds-button-inverse\">Обсудить строительство<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></button>",
+      "css": ".ds-button-inverse{font:400 16px/1.48 \"Golos Text\", sans-serif;border:0;background:none;padding:0;cursor:pointer;box-sizing:border-box;color:var(--ink,#282b25);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:500;gap:clamp(20px, 2.4vw, 44px);background:var(--olive,#56604a);color:var(--milk,#f5f2eb);padding:0 1.4em;min-height:clamp(52px, 4.1vw, 70px);font-size:clamp(16px, 1.23vw, 21px);border:1px solid var(--olive,#56604a);border-radius:2px;transition:background .2s, color .2s;background:var(--milk,#f5f2eb);color:var(--ink,#282b25);}.ds-button-inverse svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;}.ds-button-inverse:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-button-inverse:hover,.ds-button-inverse:active{background:var(--sand,#e9e1d2);}@media (prefers-reduced-motion:reduce){.ds-button-inverse{transition:none}}"
+    },
+    {
+      "name": "Разбор дома",
+      "kind": "button",
+      "refersTo": "study",
+      "description": "Переключает собранный и раскрытый вид.",
+      "html": "<button class=\"ds-study\" aria-expanded=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5\"></path></svg><span>Изучить конструкцию</span></button>",
+      "css": ".ds-study{font:400 16px/1.48 \"Golos Text\", sans-serif;border:0;background:none;padding:0;cursor:pointer;box-sizing:border-box;color:var(--ink,#282b25);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:500;margin-top:.9em;color:var(--olive,#56604a);font-size:clamp(15px, 1.14vw, 22px);}.ds-study svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;}.ds-study:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-study svg{width:1.42em;height:1.42em;}.ds-study:hover span,.ds-study:active span{text-decoration:underline;text-underline-offset:5px;}"
+    },
+    {
+      "name": "Выбор слоя",
+      "kind": "button",
+      "refersTo": "layer",
+      "description": "Показывает пояснение к одной части дома.",
+      "html": "<button class=\"ds-layer\" aria-pressed=\"false\">Стропила</button>",
+      "css": ".ds-layer{font:400 16px/1.48 \"Golos Text\", sans-serif;border:0;background:none;padding:0;cursor:pointer;box-sizing:border-box;color:var(--ink,#282b25);text-decoration:none;position:relative;min-height:48px;min-width:46px;background:var(--milk,#f5f2eb);color:var(--ink,#282b25);padding:.8em 1em;font-size:clamp(14px, 1.05vw, 18px);transition:background .2s, color .2s;}.ds-layer:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-layer:hover,.ds-layer:active{color:var(--milk,#f5f2eb);background:var(--olive,#56604a);}.ds-layer[aria-pressed=true]{color:var(--milk,#f5f2eb);background:var(--olive,#56604a);}@media (prefers-reduced-motion:reduce){.ds-layer{transition:none}}"
+    },
+    {
+      "name": "Подпись дома",
+      "kind": "custom",
+      "refersTo": "caption",
+      "description": "Переход к проекту из панорамы.",
+      "html": "<a class=\"ds-caption\" href=\"#ladoga\">Ладога 120 <span>120 м²</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></a>",
+      "css": ".ds-caption{font:400 16px/1.48 \"Golos Text\", sans-serif;border:0;background:none;padding:0;cursor:pointer;box-sizing:border-box;color:var(--ink,#282b25);text-decoration:none;display:inline-flex;align-items:center;gap:1.1em;background:var(--milk,#f5f2eb);padding:1em 1.25em;font:500 clamp(17px, 1.28vw, 24px)/1.2 var(--heading,Commissioner,\"Golos Text\",sans-serif);}.ds-caption svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;}.ds-caption:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-caption:hover,.ds-caption:active{background:var(--sand,#e9e1d2);}.ds-caption span{font:400 .86em \"Golos Text\", sans-serif;color:var(--olive,#56604a);border-left:1px solid var(--line,#cec9bc);padding-left:1.1em;}.ds-caption svg{width:1em;margin-left:.3em;}"
+    },
+    {
+      "name": "Разделы",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Ссылки в шапке.",
+      "html": "<nav class=\"ds-navigation\"><a href=\"#projects\">Проекты</a><a href=\"#build\">Строительство</a></nav>",
+      "css": ".ds-navigation{font:400 16px/1.48 \"Golos Text\", sans-serif;border:0;background:none;padding:0;cursor:pointer;box-sizing:border-box;color:var(--ink,#282b25);text-decoration:none;display:flex;align-items:center;gap:clamp(18px, 2.05vw, 44px);font-size:clamp(14px, 1.07vw, 19px);cursor:auto;}.ds-navigation:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-navigation a{color:inherit;text-decoration:none;padding-block:12px;}.ds-navigation a:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-navigation a:hover,.ds-navigation a:active{color:var(--olive,#56604a);text-decoration:underline;text-underline-offset:6px;}"
+    },
+    {
+      "name": "Избранное",
+      "kind": "button",
+      "refersTo": "favorite",
+      "description": "Сохранение дома в подборке.",
+      "html": "<button class=\"ds-favorite\" aria-label=\"В избранное\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 21 3.8 13A5.9 5.9 0 0 1 12 4.6 5.9 5.9 0 0 1 20.2 13Z\"></path></svg></button>",
+      "css": ".ds-favorite{font:400 16px/1.48 \"Golos Text\", sans-serif;border:0;background:none;padding:0;cursor:pointer;box-sizing:border-box;color:var(--ink,#282b25);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:500;width:44px;background:var(--milk,#f5f2eb);border-radius:2px;}.ds-favorite svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;}.ds-favorite:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-favorite:hover,.ds-favorite:active{color:var(--olive,#56604a);}.ds-favorite svg{width:21px;}.ds-favorite[aria-pressed=true] svg{fill:var(--olive,#56604a);stroke:var(--olive,#56604a);}"
+    },
+    {
+      "name": "Текстовая кнопка",
+      "kind": "button",
+      "refersTo": "plain",
+      "description": "Дополнительное действие.",
+      "html": "<button class=\"ds-plain\">Обсудить комплектацию<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></button>",
+      "css": ".ds-plain{font:400 16px/1.48 \"Golos Text\", sans-serif;border:0;background:none;padding:0;cursor:pointer;box-sizing:border-box;color:var(--ink,#282b25);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:5px;}.ds-plain svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;}.ds-plain:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-plain:hover,.ds-plain:active{color:var(--olive,#56604a);}"
+    },
+    {
+      "name": "Пожелания",
+      "kind": "input",
+      "refersTo": "message",
+      "description": "Редактирование текста в диалоге.",
+      "html": "<textarea class=\"ds-message\" aria-label=\"Ваши пожелания\" rows=\"5\" placeholder=\"Например, дом с тремя спальнями и выходом в сад\"></textarea>",
+      "css": ".ds-message{font:400 16px/1.48 \"Golos Text\", sans-serif;border:0;background:none;padding:0;cursor:pointer;box-sizing:border-box;color:var(--ink,#282b25);text-decoration:none;cursor:text;width:100%;padding:12px;border:1px solid var(--wood,#a18b70);background:#fffcf6;color:var(--ink,#282b25);resize:vertical;margin-bottom:16px;}.ds-message:focus-visible{outline:3px solid var(--ink,#282b25);outline-offset:4px;box-shadow:0 0 0 4px var(--milk,#f5f2eb);}.ds-message:hover,.ds-message:active{cursor:text;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Дом в разрезе",
+    "overview": "Посетитель видит «Ладогу 120» в саду. На широком экране молочный лист с заголовком занимает левую часть панорамы и оставляет фасад открытым.\n\nПри прокрутке кровля, стропила и стены поднимаются по очереди. Ракурс и участок остаются на месте. На том же листе появляется пояснение к выбранной части дома.",
+    "keyCharacteristics": [
+      "Один ракурс для собранного и раскрытого дома.",
+      "Общий левый край шапки, листа и разделов.",
+      "Прямые углы, тонкие линии и оливковые акценты."
+    ],
+    "rules": [],
+    "dos": [
+      "Do Совмещайте слои по исходному кадру 1672 × 941.",
+      "Do Сохраняйте доступ к разбору с клавиатуры."
+    ],
+    "donts": [
+      "Don't Не перехватывайте прокрутку для управления сценой.",
+      "Don't Не перекрывайте фасад вводным текстом."
+    ]
+  }
+}
